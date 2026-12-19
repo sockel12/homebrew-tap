@@ -29,7 +29,9 @@ brew untap sockel12/tap
 
 Each formula is one file, `Formula/<name>.rb`. To add software, add its file and a row to the table above.
 
-To move a formula to a new version, once that version can be downloaded:
+A formula that follows the releases of a GitHub repository is listed in `upstreams.txt`. The workflow `bump.yml` checks those repositories every six hours, and whenever it is started by hand, and commits the new version of each formula that is behind.
+
+To move a formula by hand, once the version can be downloaded:
 
 ```sh
 scripts/bump.sh <formula> <version>

@@ -1,0 +1,2 @@
+# <formula> <GitHub repository whose releases it follows>
+fracht sockel12/fracht

@@ -19,6 +19,10 @@ if [ -z "$old" ]; then
     echo "$file has no url with a version in it" >&2
     exit 1
 fi
+if [ "$old" = "$new" ]; then
+    echo "$file is already at $new" >&2
+    exit 0
+fi
 old_pattern=$(printf '%s' "$old" | sed 's/\./\\./g')
 
 if command -v sha256sum > /dev/null; then

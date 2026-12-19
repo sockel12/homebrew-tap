@@ -1,0 +1,37 @@
+name: Bump formulae
+
+# Moves every formula listed in upstreams.txt to the newest published release
+# of its repository. A release that lacks a file the formula downloads fails
+# the run and leaves the formula as it was.
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Bump and commit each formula that is behind
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          grep -v '^#' upstreams.txt | while read -r formula repository; do
+            [ -n "$formula" ] || continue
+            tag=$(gh api "repos/$repository/releases/latest" --jq .tag_name)
+            scripts/bump.sh "$formula" "${tag#v}"
+            if ! git diff --quiet; then
+              ruby -c "Formula/$formula.rb" > /dev/null
+              git commit --quiet --all --message "feat: $formula ${tag#v}"
+            fi
+          done
+          git push
