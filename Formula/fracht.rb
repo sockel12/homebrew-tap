@@ -1,4 +1,3 @@
-# Written by scripts/update-formula.sh; change that file, not this one.
 class Fracht < Formula
   desc "Cargo-like package manager and build tool for C++"
   homepage "https://github.com/sockel12/fracht"

@@ -1,43 +1,41 @@
-# Homebrew tap for fracht
+# sockel12's Homebrew tap
 
-[fracht](https://github.com/sockel12/fracht) is a Cargo-like package manager and build tool for C++.
+Formulae for software that is not in Homebrew itself.
+
+| Formula | What it installs | Systems |
+|---|---|---|
+| `fracht` | [fracht](https://github.com/sockel12/fracht), a Cargo-like package manager and build tool for C++ | macOS (Apple silicon, Intel), Linux x86_64 |
 
 ## Install
 
 ```sh
 brew tap sockel12/tap
 brew trust sockel12/tap
-brew install fracht
+brew install <formula>
 ```
 
 Homebrew 7 and newer load formulae from a tap outside Homebrew only after `brew trust`; older versions do not have that command, leave the line out there.
 
-This installs the released programs `fracht` and `fracht-registry`. Nothing is compiled.
-
-| System | Supported |
-|---|---|
-| macOS, Apple silicon and Intel | yes |
-| Linux, x86_64 | yes |
-| Linux, other processors | no; take an archive from the [releases](https://github.com/sockel12/fracht/releases) or build from source |
-
 ## Update and remove
 
 ```sh
-brew upgrade fracht
-brew uninstall fracht
+brew upgrade <formula>
+brew uninstall <formula>
 brew untrust sockel12/tap
 brew untap sockel12/tap
 ```
 
-## Maintaining the formula
+## Maintaining
 
-`Formula/fracht.rb` is written by a script. After a fracht release is published:
+Each formula is one file, `Formula/<name>.rb`. To add software, add its file and a row to the table above.
+
+To move a formula to a new version, once that version can be downloaded:
 
 ```sh
-scripts/update-formula.sh 0.2.0
-brew style Formula/fracht.rb
-git commit -am "feat: fracht 0.2.0"
+scripts/bump.sh <formula> <version>
+brew style Formula/<formula>.rb
+git commit -am "feat: <formula> <version>"
 git push
 ```
 
-The script reads the checksums from the release's `SHA256SUMS`. To change what the formula does, change the script.
+`bump.sh` puts the version into every `url` of the formula, downloads each one and writes its checksum into the `sha256` that follows. It works for any formula whose URLs contain the version.
