@@ -5,19 +5,19 @@ class Fracht < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/sockel12/fracht/releases/download/v0.3.0/fracht-0.3.0-aarch64-apple-darwin.tar.gz"
-      sha256 "43076fd4158752a667fc795f632ae0e01db101ba3331ba7f628f99d5004150b0"
+      url "https://github.com/sockel12/fracht/releases/download/v0.4.0/fracht-0.4.0-aarch64-apple-darwin.tar.gz"
+      sha256 "239c57c6789a21620cfc976b80b642251c89c9b9992fad9bbae47d51e3c8f8a5"
     end
     on_intel do
-      url "https://github.com/sockel12/fracht/releases/download/v0.3.0/fracht-0.3.0-x86_64-apple-darwin.tar.gz"
-      sha256 "2404141da7e06461932d0e015e735406e18644eb779d802ff25fb6a2f7579f4e"
+      url "https://github.com/sockel12/fracht/releases/download/v0.4.0/fracht-0.4.0-x86_64-apple-darwin.tar.gz"
+      sha256 "7b5728fb769629deeee84c15a74e37e6ef3923c237195727a4dc3661127776ea"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/sockel12/fracht/releases/download/v0.3.0/fracht-0.3.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "200102a7d108127625a0c62ff3e4848418caa1e2c17ea0ab546afd55c7fef37b"
+      url "https://github.com/sockel12/fracht/releases/download/v0.4.0/fracht-0.4.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "f3534406f72f2b8ce4192622a4432ed07b4c96842d1d5490292326d08893c30c"
     end
   end
 
